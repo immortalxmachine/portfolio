@@ -26,7 +26,7 @@ export interface TimelineItem {
   org: string;
   period: string;
   description?: string;
-  kind: "leadership" | "hackathon";
+  kind: "internship" | "leadership" | "hackathon";
 }
 
 export interface ResearchItem {
@@ -250,8 +250,24 @@ export const profile = {
     { label: "Top 10, Webathon", date: "Mar 2025" },
   ],
 
-  /** Experience & leadership timeline (most recent first). */
+  /** Experience & leadership timeline (internships first, then most recent). */
   timeline: [
+    {
+      role: "Software Development Intern",
+      org: "AICharge Labs",
+      period: "Nov 2026 – Present",
+      description:
+        "Remote software-development internship, reporting to the Engineering Lead.",
+      kind: "internship",
+    },
+    {
+      role: "AI/ML Intern",
+      org: "Excelacom Technologies",
+      period: "Dec 2025 – Jan 2026",
+      description:
+        "Worked on an Artificial Intelligence & Machine Learning project; recognised for strong technical skills and professionalism.",
+      kind: "internship",
+    },
     {
       role: "President, SAP Tech Club",
       org: "SRM IST",

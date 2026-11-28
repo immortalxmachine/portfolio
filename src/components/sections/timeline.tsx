@@ -1,4 +1,4 @@
-import { Award, Trophy } from "lucide-react";
+import { Award, Briefcase, Trophy } from "lucide-react";
 
 import { profile } from "../../../content/profile";
 import { Reveal } from "@/components/site/reveal";
@@ -11,12 +11,17 @@ export function Timeline() {
         <SectionHeading
           eyebrow="05 / Experience"
           title="Experience & Leadership"
-          description="Leadership roles and hackathon results."
+          description="Internships, leadership roles and hackathon results."
         />
 
         <ol className="relative ml-3 border-l border-border">
           {profile.timeline.map((item, i) => {
-            const Icon = item.kind === "hackathon" ? Trophy : Award;
+            const Icon =
+              item.kind === "hackathon"
+                ? Trophy
+                : item.kind === "internship"
+                  ? Briefcase
+                  : Award;
             return (
               <Reveal as="li" key={`${item.role}-${i}`} delay={i * 0.05} className="mb-8 ml-6 last:mb-0">
                 <span className="absolute -left-[13px] flex h-6 w-6 items-center justify-center rounded-full border border-border bg-background">
