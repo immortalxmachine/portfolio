@@ -29,6 +29,29 @@ export interface TimelineItem {
   kind: "leadership" | "hackathon";
 }
 
+export interface ResearchItem {
+  slug: string;
+  title: string;
+  venue: string;
+  date: string;
+  /** e.g. "Accepted", "Published". */
+  status?: string;
+  authors?: string;
+  field: string;
+  summary: string;
+  abstract: string;
+  highlights: string[];
+  metrics?: { label: string; value: string }[];
+  stack: string[];
+  paperUrl: string;
+  codeUrl?: string;
+  modelUrl?: string;
+  demoUrl?: string;
+  /** Embeddable demo URL (iframe host), shown on the detail page. */
+  embedUrl?: string;
+  embedNote?: string;
+}
+
 export interface QuickFact {
   label: string;
   value: string;
@@ -138,7 +161,53 @@ export const profile = {
     },
   ] satisfies SkillGroup[],
 
-  research: {
+  /** Research papers, most recent first. Each gets a /research/[slug] detail page. */
+  research: [
+  {
+    slug: "leakage-controlled-yolov8m-underwater-debris",
+    title:
+      "Leakage-Controlled Evaluation of a Two-Stage YOLOv8m Pipeline for Multi-Site Underwater Debris Detection",
+    venue:
+      "4th International Conference on Edge Computing and Applications (ICECAA 2026), Gnanamani College of Technology, Namakkal",
+    date: "Dec 2026",
+    status: "Accepted",
+    authors: "Vijayalakshmi K, Karukamalesh R, Nitesh Viyas P, Adhithyaa V P",
+    field: "Computer Vision · Object Detection",
+    summary:
+      "A two-stage YOLOv8m detector for ROV seabed imagery, evaluated with leakage, near-duplicate and label-purity audits so the reported accuracy can be trusted.",
+    abstract:
+      "Remotely operated vehicles surveying polluted seabeds produce more imagery than annotators can review, and underwater attenuation, turbidity and low contrast make detection harder than on land. This study adapts a COCO-pretrained YOLOv8m to the SeaClear Marine Debris Dataset (8,610 ROV frames, 31,555 instances, five Mediterranean and Adriatic sites) in two stages: broad adaptation, then a refinement stage with AdamW at an 8× lower learning rate and softer augmentation. The 40 source categories are consolidated into four coarse groups. We identify and correct a 500-image overlap between the training and validation partitions and report results on the 1,722 validation images that are disjoint from training. The refined detector reaches 0.938 mAP@0.50 and 0.707 mAP@0.50:0.95 at 61.5 FPS on a single 4 GB laptop GPU. Audits quantify the semantic impurity introduced by keyword-based category merging and show that about half of the validation frames have a near-identical training frame, so the figures are within-sequence estimates.",
+    highlights: [
+      "Found and corrected a 500-image train/validation overlap caused by a data-prep script that never cleared its output folders, and measured that it inflated mAP@0.50:0.95 by 2.69 points.",
+      "Two-stage transfer learning for YOLOv8m: MuSGD broad adaptation, then AdamW refinement at an 8× lower rate with reduced mosaic and colour augmentation.",
+      "A 64-bit perceptual-hash audit showed 50.4% of validation frames have a training frame within 8 bits. Results are reported as within-sequence estimates, not unseen-site performance.",
+      "A label-purity audit of the 40 → 4 consolidation: 53% of the 'plastic' group is glass, fibre rope, ceramic or paper, and 'foam' is a living sponge.",
+      "Real-time on commodity hardware: 16.3 ms per frame (61.5 FPS) and 9.2 h of training on one 4 GB laptop GPU, plus a Flask web app for upload, inference and per-group counts.",
+      "A full open-source rebuild reproduces every audit exactly and reaches 0.954 mAP@0.50 / 0.737 mAP@0.50:0.95 on the leak-free split.",
+    ],
+    metrics: [
+      { label: "mAP@0.50 (paper)", value: "0.938" },
+      { label: "mAP@0.50:0.95 (paper)", value: "0.707" },
+      { label: "Throughput", value: "61.5 FPS" },
+      { label: "ROV frames", value: "8,610" },
+    ],
+    stack: [
+      "YOLOv8m",
+      "Ultralytics",
+      "PyTorch",
+      "Transfer Learning",
+      "OpenCV",
+      "Perceptual Hashing",
+      "Flask",
+      "SQLite",
+      "Python",
+    ],
+    paperUrl:
+      "https://drive.google.com/file/d/1au8-MliSrQa7LJpggS-K3vKixpDEJ2Yd/view?usp=sharing",
+    codeUrl: "https://github.com/immortalxmachine/seaclear-yolov8m",
+    modelUrl: "https://huggingface.co/immortalxmach/seaclear-yolov8m",
+  },
+  {
     slug: "plant-disease-detection-multimodal",
     title:
       "Plant Disease Detection Using Multi-Modal Deep Learning: CNN, Deep Neural Networks, and Environmental Insights",
@@ -170,7 +239,10 @@ export const profile = {
       "https://huggingface.co/spaces/immortalxmach/plant-disease-detection",
     /** Embeddable HF Space URL (direct iframe host for the Space above). */
     embedUrl: "https://immortalxmach-plant-disease-detection.hf.space",
+    embedNote:
+      "Running on Hugging Face Spaces: upload a leaf image and environmental inputs to classify the disease.",
   },
+  ] satisfies ResearchItem[],
 
   achievements: [
     { label: "Top 5, HackStreet hackathon", date: "Mar 2025" },
