@@ -121,7 +121,7 @@ export function WorkExplorer({ projects }: { projects: Project[] }) {
                         className={cn(
                           "inline-flex items-center gap-1.5 rounded-full px-3.5 py-1.5 text-sm transition-all duration-300",
                           active
-                            ? "border-transparent bg-[linear-gradient(100deg,var(--accent),var(--accent-2))] text-white shadow-[var(--shadow-glow)]"
+                            ? "border-transparent bg-[linear-gradient(100deg,var(--accent),var(--accent-2))] text-[var(--accent-fg)] shadow-[var(--shadow-glow)]"
                             : "glass hover:-translate-y-0.5 hover:border-[color-mix(in_srgb,var(--accent)_40%,var(--border))]",
                           count === 0 && "cursor-default opacity-45 hover:translate-y-0",
                         )}
@@ -131,7 +131,7 @@ export function WorkExplorer({ projects }: { projects: Project[] }) {
                           <span
                             className={cn(
                               "font-mono text-[0.62rem]",
-                              active ? "text-white/70" : "text-[var(--dim)]",
+                              active ? "text-[var(--accent-fg)]/70" : "text-[var(--dim)]",
                             )}
                           >
                             {count}
@@ -172,7 +172,7 @@ export function WorkExplorer({ projects }: { projects: Project[] }) {
                     onClick={() => setCategory(c)}
                     className={cn(
                       "relative rounded-full px-3.5 py-1.5 text-sm transition-colors",
-                      category === c ? "text-white" : "text-[var(--muted)] hover:text-[var(--fg)]",
+                      category === c ? "text-[var(--accent-fg)]" : "text-[var(--muted)] hover:text-[var(--fg)]",
                     )}
                   >
                     {category === c && (

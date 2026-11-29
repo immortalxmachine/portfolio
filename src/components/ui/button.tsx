@@ -12,7 +12,7 @@ const buttonVariants = cva(
         default:
           "bg-[var(--fg)] text-[var(--bg)] hover:-translate-y-0.5 hover:shadow-[var(--shadow-glow)]",
         accent:
-          "text-white bg-[linear-gradient(100deg,var(--accent),var(--accent-2))] hover:-translate-y-0.5 hover:shadow-[var(--shadow-glow)]",
+          "text-[var(--accent-fg)] bg-[linear-gradient(100deg,var(--accent),var(--accent-2))] hover:-translate-y-0.5 hover:shadow-[var(--shadow-glow)]",
         glass:
           "glass text-[var(--fg)] hover:-translate-y-0.5 hover:shadow-[var(--shadow-glow)] hover:border-[color-mix(in_srgb,var(--accent)_45%,var(--border))]",
         outline:

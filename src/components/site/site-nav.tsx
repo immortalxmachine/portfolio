@@ -53,7 +53,7 @@ export function SiteNav() {
           href="/"
           className="flex shrink-0 items-center gap-2 rounded-full py-1 pl-1 pr-2 transition-colors hover:bg-[var(--glass)]"
         >
-          <span className="flex h-9 w-9 items-center justify-center rounded-full bg-[linear-gradient(135deg,var(--accent),var(--accent-2))] font-mono text-sm font-bold text-white shadow-[var(--shadow-glow)]">
+          <span className="flex h-9 w-9 items-center justify-center rounded-full bg-[linear-gradient(135deg,var(--accent),var(--accent-2))] font-mono text-sm font-bold text-[var(--accent-fg)] shadow-[var(--shadow-glow)]">
             {profile.initials}
           </span>
           <span className="hidden text-sm font-semibold tracking-tight lg:block">
