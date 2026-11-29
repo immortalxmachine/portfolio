@@ -1,6 +1,5 @@
 import { Reveal } from "@/components/site/reveal";
 
-/** Consistent section header: a mono eyebrow index + large title + optional lede. */
 export function SectionHeading({
   eyebrow,
   title,
@@ -11,13 +10,16 @@ export function SectionHeading({
   description?: string;
 }) {
   return (
-    <Reveal className="mb-10 max-w-2xl">
-      <p className="mb-3 font-mono text-xs uppercase tracking-widest text-muted-foreground">
+    <Reveal className="mb-12 max-w-2xl">
+      <span className="glass inline-flex items-center gap-2 rounded-full px-3 py-1 font-mono text-xs uppercase tracking-wider text-[var(--muted)]">
+        <span className="h-1.5 w-1.5 rounded-full bg-[var(--accent)]" aria-hidden />
         {eyebrow}
-      </p>
-      <h2 className="text-3xl font-bold tracking-tight sm:text-4xl">{title}</h2>
+      </span>
+      <h2 className="text-gradient mt-4 text-3xl font-bold tracking-tight sm:text-4xl md:text-5xl">
+        {title}
+      </h2>
       {description && (
-        <p className="mt-3 text-base text-muted-foreground sm:text-lg">{description}</p>
+        <p className="mt-4 text-base text-[var(--muted)] sm:text-lg">{description}</p>
       )}
     </Reveal>
   );

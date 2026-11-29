@@ -62,7 +62,6 @@ export function Contact() {
         toast.success("Message sent — I'll get back to you soon!");
         setValues({ name: "", email: "", message: "", company: "" });
       } else if (data.fallback) {
-        // No server email configured → open the visitor's mail client.
         toast.info("Opening your email app…");
         window.location.href = buildMailto(values.name, values.email, values.message);
       } else {
@@ -78,75 +77,82 @@ export function Contact() {
 
   const inputClass = (invalid?: string) =>
     cn(
-      "w-full rounded-md border bg-background px-3 py-2.5 text-sm outline-none transition-colors placeholder:text-muted-foreground focus-visible:border-foreground",
-      invalid ? "border-red-500/60" : "border-border",
+      "glass h-11 w-full rounded-xl px-3.5 text-sm outline-none transition-colors placeholder:text-[var(--dim)] focus-visible:border-[color-mix(in_srgb,var(--accent)_45%,var(--border))]",
+      invalid && "border-red-500/60",
     );
 
+  const links = [
+    {
+      href: profile.links.linkedin,
+      Icon: LinkedinIcon,
+      label: "LinkedIn",
+      value: "Connect with me",
+    },
+    {
+      href: profile.links.github,
+      Icon: GithubIcon,
+      label: "GitHub",
+      value: `@${profile.links.githubUser}`,
+    },
+  ];
+
   return (
-    <section id="contact" className="scroll-mt-16 py-20 md:py-28">
+    <section id="contact" className="relative scroll-mt-24 py-24 md:py-32">
       <div className="container-page">
         <SectionHeading
-          eyebrow="06 / Contact"
+          eyebrow="06 — Contact"
           title="Get in touch"
           description="Open to internships and new-grad roles in AI, data and software. Let’s talk."
         />
 
-        <div className="grid gap-10 md:grid-cols-[1fr_1.2fr]">
+        <div className="grid gap-5 md:grid-cols-[1fr_1.25fr]">
           {/* Direct links */}
           <Reveal className="space-y-3">
             <button
               type="button"
               onClick={copyEmail}
-              className="group flex w-full items-center gap-3 rounded-xl border border-border p-4 text-left transition-colors hover:bg-accent"
+              className="group glass glow-hover flex w-full items-center gap-3 rounded-2xl p-4 text-left"
             >
-              <Mail className="size-5 shrink-0 text-muted-foreground" aria-hidden />
+              <span className="flex size-10 shrink-0 items-center justify-center rounded-xl bg-[var(--accent-soft)] text-[var(--accent)]">
+                <Mail className="size-5" aria-hidden />
+              </span>
               <span className="min-w-0 flex-1">
-                <span className="block font-mono text-[0.68rem] uppercase tracking-wider text-muted-foreground">
+                <span className="block font-mono text-[0.62rem] uppercase tracking-wider text-[var(--dim)]">
                   Email
                 </span>
                 <span className="block truncate text-sm">{profile.email}</span>
               </span>
               {copied ? (
-                <Check className="size-4 text-muted-foreground" aria-hidden />
+                <Check className="size-4 text-[var(--accent)]" aria-hidden />
               ) : (
-                <Copy className="size-4 text-muted-foreground opacity-0 transition-opacity group-hover:opacity-100" aria-hidden />
+                <Copy className="size-4 text-[var(--dim)] opacity-0 transition-opacity group-hover:opacity-100" aria-hidden />
               )}
             </button>
 
-            <a
-              href={profile.links.linkedin}
-              target="_blank"
-              rel="noopener noreferrer"
-              className="flex items-center gap-3 rounded-xl border border-border p-4 transition-colors hover:bg-accent"
-            >
-              <LinkedinIcon className="size-5 shrink-0 text-muted-foreground" aria-hidden />
-              <span>
-                <span className="block font-mono text-[0.68rem] uppercase tracking-wider text-muted-foreground">
-                  LinkedIn
+            {links.map(({ href, Icon, label, value }) => (
+              <a
+                key={label}
+                href={href}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="glass glow-hover flex items-center gap-3 rounded-2xl p-4"
+              >
+                <span className="flex size-10 shrink-0 items-center justify-center rounded-xl bg-[var(--accent-soft)] text-[var(--accent)]">
+                  <Icon className="size-5" aria-hidden />
                 </span>
-                <span className="block text-sm">Connect with me</span>
-              </span>
-            </a>
-
-            <a
-              href={profile.links.github}
-              target="_blank"
-              rel="noopener noreferrer"
-              className="flex items-center gap-3 rounded-xl border border-border p-4 transition-colors hover:bg-accent"
-            >
-              <GithubIcon className="size-5 shrink-0 text-muted-foreground" aria-hidden />
-              <span>
-                <span className="block font-mono text-[0.68rem] uppercase tracking-wider text-muted-foreground">
-                  GitHub
+                <span>
+                  <span className="block font-mono text-[0.62rem] uppercase tracking-wider text-[var(--dim)]">
+                    {label}
+                  </span>
+                  <span className="block text-sm">{value}</span>
                 </span>
-                <span className="block text-sm">@{profile.links.githubUser}</span>
-              </span>
-            </a>
+              </a>
+            ))}
           </Reveal>
 
           {/* Form */}
           <Reveal delay={0.1}>
-            <form onSubmit={onSubmit} noValidate className="space-y-4">
+            <form onSubmit={onSubmit} noValidate className="glass rounded-3xl p-6 sm:p-8">
               {/* Honeypot (visually hidden, off accessibility tree) */}
               <div aria-hidden className="absolute left-[-9999px] h-0 w-0 overflow-hidden">
                 <label>
@@ -175,7 +181,7 @@ export function Contact() {
                     aria-describedby={errors.name ? "name-err" : undefined}
                   />
                   {errors.name && (
-                    <p id="name-err" className="mt-1 text-xs text-red-500">
+                    <p id="name-err" className="mt-1 text-xs text-red-400">
                       {errors.name}
                     </p>
                   )}
@@ -195,14 +201,14 @@ export function Contact() {
                     aria-describedby={errors.email ? "email-err" : undefined}
                   />
                   {errors.email && (
-                    <p id="email-err" className="mt-1 text-xs text-red-500">
+                    <p id="email-err" className="mt-1 text-xs text-red-400">
                       {errors.email}
                     </p>
                   )}
                 </div>
               </div>
 
-              <div>
+              <div className="mt-4">
                 <label htmlFor="message" className="mb-1.5 block text-sm font-medium">
                   Message
                 </label>
@@ -212,18 +218,21 @@ export function Contact() {
                   rows={5}
                   value={values.message}
                   onChange={update("message")}
-                  className={cn(inputClass(errors.message), "resize-y")}
+                  className={cn(
+                    "glass w-full resize-y rounded-xl px-3.5 py-2.5 text-sm outline-none transition-colors placeholder:text-[var(--dim)] focus-visible:border-[color-mix(in_srgb,var(--accent)_45%,var(--border))]",
+                    errors.message && "border-red-500/60",
+                  )}
                   aria-invalid={Boolean(errors.message)}
                   aria-describedby={errors.message ? "message-err" : undefined}
                 />
                 {errors.message && (
-                  <p id="message-err" className="mt-1 text-xs text-red-500">
+                  <p id="message-err" className="mt-1 text-xs text-red-400">
                     {errors.message}
                   </p>
                 )}
               </div>
 
-              <Button type="submit" disabled={submitting} className="w-full sm:w-auto">
+              <Button type="submit" variant="accent" disabled={submitting} className="mt-5 w-full sm:w-auto">
                 <Send className="size-4" aria-hidden />
                 {submitting ? "Sending…" : "Send message"}
               </Button>

@@ -13,6 +13,7 @@ import { SiteNav } from "@/components/site/site-nav";
 import { SiteFooter } from "@/components/site/site-footer";
 import { ScrollProgress } from "@/components/site/scroll-progress";
 import { BackToTop } from "@/components/site/back-to-top";
+import { CursorGlow } from "@/components/site/cursor-glow";
 import { Toaster } from "@/components/site/toaster";
 
 const inter = Inter({
@@ -62,10 +63,7 @@ export const metadata: Metadata = {
 };
 
 export const viewport: Viewport = {
-  themeColor: [
-    { media: "(prefers-color-scheme: light)", color: "#ffffff" },
-    { media: "(prefers-color-scheme: dark)", color: "#0a0a0a" },
-  ],
+  themeColor: "#07070b",
 };
 
 /** JSON-LD Person schema for rich search results. */
@@ -115,11 +113,12 @@ export default async function RootLayout({
         <PersonJsonLd />
         <ThemeProvider
           attribute="class"
-          defaultTheme="system"
-          enableSystem
+          defaultTheme="dark"
+          enableSystem={false}
           disableTransitionOnChange
         >
           <CommandPalette projects={projectIndex}>
+            <CursorGlow />
             <ScrollProgress />
             <a href="#main" className="skip-link">
               Skip to content

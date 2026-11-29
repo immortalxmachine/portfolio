@@ -1,63 +1,108 @@
 "use client";
 
 import * as React from "react";
+import { motion, useReducedMotion, type Variants } from "framer-motion";
 
-import { cn } from "@/lib/utils";
-import { usePrefersReducedMotion } from "@/lib/use-reduced-motion";
+const EASE: [number, number, number, number] = [0.22, 1, 0.36, 1];
+type Tag = "div" | "section" | "li" | "article" | "span" | "ul" | "ol";
 
-type RevealTag = "div" | "section" | "li" | "article";
-
-/**
- * Scroll-reveal wrapper using IntersectionObserver + CSS transitions (no
- * animation library). Fades/slides children in once on enter; honours
- * `prefers-reduced-motion` by showing content immediately with no transform.
- */
+/** Cinematic scroll reveal: fade + rise + de-blur, once on enter. */
 export function Reveal({
   children,
   delay = 0,
+  y = 26,
+  blur = true,
   className,
   as = "div",
 }: {
   children: React.ReactNode;
   delay?: number;
+  y?: number;
+  blur?: boolean;
   className?: string;
-  as?: RevealTag;
+  as?: Tag;
 }) {
-  const ref = React.useRef<HTMLElement | null>(null);
-  const [shown, setShown] = React.useState(false);
-  const reduce = usePrefersReducedMotion();
-
-  React.useEffect(() => {
-    if (reduce) return;
-    const el = ref.current;
-    if (!el) return;
-    const io = new IntersectionObserver(
-      (entries) => {
-        if (entries[0]?.isIntersecting) {
-          setShown(true);
-          io.disconnect();
-        }
-      },
-      { rootMargin: "0px 0px -80px 0px" },
-    );
-    io.observe(el);
-    return () => io.disconnect();
-  }, [reduce]);
-
-  const visible = reduce || shown;
-  const Tag = as as React.ElementType;
-
+  const reduce = useReducedMotion();
+  const MotionTag = motion[as] as typeof motion.div;
+  const variants: Variants = {
+    hidden: {
+      opacity: 0,
+      y: reduce ? 0 : y,
+      filter: !reduce && blur ? "blur(12px)" : "blur(0px)",
+    },
+    show: {
+      opacity: 1,
+      y: 0,
+      filter: "blur(0px)",
+      transition: { duration: reduce ? 0 : 0.75, delay: reduce ? 0 : delay, ease: EASE },
+    },
+  };
   return (
-    <Tag
-      ref={ref as React.Ref<HTMLElement>}
-      style={reduce ? undefined : { transitionDelay: `${delay}s` }}
-      className={cn(
-        "motion-safe:transition-all motion-safe:duration-500 motion-safe:ease-out",
-        visible ? "opacity-100" : "opacity-0 motion-safe:translate-y-4",
-        className,
-      )}
+    <MotionTag
+      className={className}
+      variants={variants}
+      initial="hidden"
+      whileInView="show"
+      viewport={{ once: true, margin: "-8% 0px -12% 0px" }}
     >
       {children}
-    </Tag>
+    </MotionTag>
+  );
+}
+
+/** Container that staggers its StaggerItem children on enter. */
+export function Stagger({
+  children,
+  className,
+  gap = 0.08,
+  as = "div",
+}: {
+  children: React.ReactNode;
+  className?: string;
+  gap?: number;
+  as?: Tag;
+}) {
+  const MotionTag = motion[as] as typeof motion.div;
+  return (
+    <MotionTag
+      className={className}
+      initial="hidden"
+      whileInView="show"
+      viewport={{ once: true, margin: "-8% 0px -10% 0px" }}
+      variants={{ hidden: {}, show: { transition: { staggerChildren: gap } } }}
+    >
+      {children}
+    </MotionTag>
+  );
+}
+
+export function StaggerItem({
+  children,
+  y = 22,
+  className,
+  as = "div",
+}: {
+  children: React.ReactNode;
+  y?: number;
+  className?: string;
+  as?: Tag;
+}) {
+  const reduce = useReducedMotion();
+  const MotionTag = motion[as] as typeof motion.div;
+  return (
+    <MotionTag
+      className={className}
+      variants={{
+        hidden: { opacity: 0, y: reduce ? 0 : y, filter: reduce ? "blur(0px)" : "blur(8px)" },
+        show: {
+          opacity: 1,
+          y: 0,
+          filter: "blur(0px)",
+          transition: { duration: reduce ? 0 : 0.6, ease: EASE },
+        },
+      }}
+    >
+      {children}
+    </MotionTag>
   );
 }

@@ -1,120 +1,152 @@
 @import "tailwindcss";
 
-/*
- * Class-based dark mode. Tailwind v4 defaults to the `prefers-color-scheme`
- * media strategy; we switch to a `.dark` class so `next-themes` can toggle it
- * (and persist the choice) without a flash of the wrong theme.
- */
+/* Class-based dark mode so next-themes can toggle it. Dark is the showcase. */
 @custom-variant dark (&:where(.dark, .dark *));
 
-/* -------------------------------------------------------------------------- */
-/* Design tokens — a strict monochrome system matching a black-and-white      */
-/* resume. The only colour on the page comes from photos / screenshots.       */
-/* -------------------------------------------------------------------------- */
+/* ========================================================================== */
+/* Design tokens — dark-premium / glassmorphism.                              */
+/* Light theme is a clean frosted variant; dark is the hero experience.       */
+/* ========================================================================== */
 :root {
-  --background: #ffffff;
-  --foreground: #0a0a0a;
+  /* Light theme */
+  --bg: #f6f6f8;
+  --bg-2: #ffffff;
+  --fg: #0a0a0b;
+  --muted: #52525b;
+  --dim: #8a8a93;
+  --border: rgba(10, 10, 15, 0.1);
+  --border-strong: rgba(10, 10, 15, 0.16);
+  --glass: rgba(255, 255, 255, 0.6);
+  --glass-strong: rgba(255, 255, 255, 0.78);
+  --card: rgba(255, 255, 255, 0.7);
+  --ring: rgba(10, 10, 15, 0.55);
 
-  --card: #ffffff;
-  --card-foreground: #0a0a0a;
+  --accent: #6d28d9; /* violet */
+  --accent-2: #0891b2; /* cyan */
+  --accent-soft: rgba(109, 40, 217, 0.14);
 
-  --muted: #f5f5f5; /* neutral-100 */
-  --muted-foreground: #525252; /* neutral-600 */
-
-  --accent: #f5f5f5;
-  --accent-foreground: #0a0a0a;
-
-  --border: #e5e5e5; /* neutral-200 */
-  --input: #e5e5e5;
-  --ring: #0a0a0a;
-
-  --radius: 0.75rem;
+  --shadow-glow: 0 10px 50px -12px rgba(109, 40, 217, 0.22);
+  --radius: 1rem;
 }
 
 .dark {
-  --background: #0a0a0a;
-  --foreground: #fafafa;
+  --bg: #07070b;
+  --bg-2: #0c0c13;
+  --fg: #f4f4f6;
+  --muted: #a1a1aa;
+  --dim: #6b6b76;
+  --border: rgba(255, 255, 255, 0.09);
+  --border-strong: rgba(255, 255, 255, 0.16);
+  --glass: rgba(255, 255, 255, 0.045);
+  --glass-strong: rgba(255, 255, 255, 0.08);
+  --card: rgba(255, 255, 255, 0.035);
+  --ring: rgba(255, 255, 255, 0.65);
 
-  --card: #0c0c0c;
-  --card-foreground: #fafafa;
+  --accent: #a78bfa; /* violet-400 */
+  --accent-2: #22d3ee; /* cyan-400 */
+  --accent-soft: rgba(167, 139, 250, 0.16);
 
-  --muted: #171717; /* neutral-900 */
-  --muted-foreground: #a3a3a3; /* neutral-400 */
-
-  --accent: #171717;
-  --accent-foreground: #fafafa;
-
-  --border: #262626; /* neutral-800 */
-  --input: #262626;
-  --ring: #fafafa;
+  --shadow-glow: 0 20px 70px -20px rgba(130, 90, 240, 0.35);
+  --radius: 1rem;
 }
 
-/* Expose tokens as Tailwind theme values so utilities like `bg-background`,
-   `text-muted-foreground`, `border-border`, `ring-ring` all work. */
 @theme inline {
-  --color-background: var(--background);
-  --color-foreground: var(--foreground);
-  --color-card: var(--card);
-  --color-card-foreground: var(--card-foreground);
+  --color-bg: var(--bg);
+  --color-bg-2: var(--bg-2);
+  --color-foreground: var(--fg);
+  --color-background: var(--bg);
   --color-muted: var(--muted);
-  --color-muted-foreground: var(--muted-foreground);
-  --color-accent: var(--accent);
-  --color-accent-foreground: var(--accent-foreground);
+  --color-muted-foreground: var(--muted);
+  --color-dim: var(--dim);
   --color-border: var(--border);
-  --color-input: var(--input);
+  --color-card: var(--card);
+  --color-accent: var(--accent);
+  --color-accent-2: var(--accent-2);
   --color-ring: var(--ring);
 
   --font-sans: var(--font-inter), ui-sans-serif, system-ui, sans-serif;
   --font-mono: var(--font-jetbrains), ui-monospace, monospace;
 
   --radius-lg: var(--radius);
-  --radius-md: calc(var(--radius) - 0.25rem);
-  --radius-sm: calc(var(--radius) - 0.5rem);
+  --radius-md: calc(var(--radius) - 0.35rem);
+  --radius-sm: calc(var(--radius) - 0.6rem);
+  --radius-xl: calc(var(--radius) + 0.5rem);
 }
 
-/* -------------------------------------------------------------------------- */
-/* Base layer                                                                 */
-/* -------------------------------------------------------------------------- */
+/* ========================================================================== */
+/* Base                                                                       */
+/* ========================================================================== */
 @layer base {
   * {
-    border-color: var(--color-border);
+    border-color: var(--border);
   }
-
   html {
     scroll-behavior: smooth;
-    /* Keep anchored sections clear of the sticky header. */
-    scroll-padding-top: 5rem;
+    scroll-padding-top: 6rem;
     -webkit-text-size-adjust: 100%;
   }
-
   body {
-    background-color: var(--color-background);
-    color: var(--color-foreground);
+    background-color: var(--bg);
+    color: var(--fg);
     font-family: var(--font-sans);
     -webkit-font-smoothing: antialiased;
     text-rendering: optimizeLegibility;
+    overflow-x: hidden;
+    position: relative;
+  }
+
+  /* Ambient aurora — fixed, behind everything. */
+  body::before {
+    content: "";
+    position: fixed;
+    inset: 0;
+    z-index: -2;
+    pointer-events: none;
+    background:
+      radial-gradient(60% 50% at 18% 0%, var(--accent-soft), transparent 70%),
+      radial-gradient(45% 40% at 100% 20%, color-mix(in srgb, var(--accent-2) 14%, transparent), transparent 70%),
+      radial-gradient(40% 40% at 50% 100%, color-mix(in srgb, var(--accent) 10%, transparent), transparent 70%);
+  }
+  /* Fine grid + grain overlay for texture. */
+  body::after {
+    content: "";
+    position: fixed;
+    inset: 0;
+    z-index: -1;
+    pointer-events: none;
+    opacity: 0.5;
+    background-image:
+      linear-gradient(to right, var(--border) 1px, transparent 1px),
+      linear-gradient(to bottom, var(--border) 1px, transparent 1px);
+    background-size: 64px 64px;
+    mask-image: radial-gradient(ellipse 100% 60% at 50% 0%, #000 10%, transparent 80%);
   }
 
   ::selection {
-    background-color: var(--color-foreground);
-    color: var(--color-background);
+    background: color-mix(in srgb, var(--accent) 40%, transparent);
+    color: var(--fg);
   }
-
-  /* Visible, high-contrast focus ring for keyboard users only. */
   :focus-visible {
-    outline: 2px solid var(--color-ring);
-    outline-offset: 2px;
-    border-radius: 2px;
+    outline: 2px solid var(--ring);
+    outline-offset: 3px;
+    border-radius: 4px;
   }
-
-  /* Subtle, on-brand scrollbar. */
   * {
     scrollbar-width: thin;
-    scrollbar-color: var(--color-border) transparent;
+    scrollbar-color: var(--border-strong) transparent;
+  }
+  ::-webkit-scrollbar {
+    width: 10px;
+    height: 10px;
+  }
+  ::-webkit-scrollbar-thumb {
+    background: var(--border-strong);
+    border-radius: 999px;
+    border: 3px solid transparent;
+    background-clip: content-box;
   }
 }
 
-/* Respect users who ask for less motion: disable smooth scroll + animations. */
 @media (prefers-reduced-motion: reduce) {
   html {
     scroll-behavior: auto;
@@ -125,19 +157,17 @@
     animation-duration: 0.001ms !important;
     animation-iteration-count: 1 !important;
     transition-duration: 0.001ms !important;
-    scroll-behavior: auto !important;
   }
 }
 
-/* -------------------------------------------------------------------------- */
-/* Utilities                                                                  */
-/* -------------------------------------------------------------------------- */
+/* ========================================================================== */
+/* Utilities — glass, glow, gradients, layout                                 */
+/* ========================================================================== */
 @layer utilities {
-  /* Page gutter + max width, used by every section. */
   .container-page {
     width: 100%;
     margin-inline: auto;
-    max-width: 72rem; /* 1152px */
+    max-width: 76rem;
     padding-inline: 1.25rem;
   }
   @media (min-width: 640px) {
@@ -146,22 +176,238 @@
     }
   }
 
-  /* Faint grid/vignette behind the hero, pure monochrome. */
-  .hero-grid {
-    background-image:
-      linear-gradient(to right, var(--color-border) 1px, transparent 1px),
-      linear-gradient(to bottom, var(--color-border) 1px, transparent 1px);
-    background-size: 56px 56px;
-    mask-image: radial-gradient(ellipse 70% 60% at 50% 0%, #000 40%, transparent 100%);
+  /* Frosted glass surface. */
+  .glass {
+    background: var(--glass);
+    backdrop-filter: blur(16px) saturate(140%);
+    -webkit-backdrop-filter: blur(16px) saturate(140%);
+    border: 1px solid var(--border);
+    box-shadow:
+      inset 0 1px 0 0 color-mix(in srgb, var(--fg) 8%, transparent),
+      0 8px 30px -12px rgba(0, 0, 0, 0.5);
+  }
+  .glass-strong {
+    background: var(--glass-strong);
+    backdrop-filter: blur(22px) saturate(150%);
+    -webkit-backdrop-filter: blur(22px) saturate(150%);
+    border: 1px solid var(--border-strong);
+  }
+
+  /* Gradient text for display headings. */
+  .text-gradient {
+    background: linear-gradient(
+      180deg,
+      var(--fg) 30%,
+      color-mix(in srgb, var(--fg) 55%, transparent)
+    );
+    -webkit-background-clip: text;
+    background-clip: text;
+    color: transparent;
+  }
+  .text-accent-gradient {
+    background: linear-gradient(100deg, var(--accent), var(--accent-2));
+    -webkit-background-clip: text;
+    background-clip: text;
+    color: transparent;
+  }
+
+  /* Hover glow ring. */
+  .glow-hover {
+    transition:
+      box-shadow 0.4s ease,
+      border-color 0.4s ease,
+      transform 0.3s ease;
+  }
+  .glow-hover:hover {
+    border-color: color-mix(in srgb, var(--accent) 45%, var(--border));
+    box-shadow: var(--shadow-glow);
+  }
+
+  /* Animated conic gradient ring (hero / featured). */
+  .ring-shimmer {
+    position: relative;
+  }
+  .ring-shimmer::before {
+    content: "";
+    position: absolute;
+    inset: -1px;
+    border-radius: inherit;
+    padding: 1px;
+    background: conic-gradient(
+      from var(--angle, 0deg),
+      transparent 55%,
+      var(--accent),
+      var(--accent-2),
+      transparent 95%
+    );
+    -webkit-mask:
+      linear-gradient(#000 0 0) content-box,
+      linear-gradient(#000 0 0);
+    -webkit-mask-composite: xor;
+    mask-composite: exclude;
+    opacity: 0;
+    transition: opacity 0.4s ease;
+    animation: spin-slow 6s linear infinite;
+  }
+  .ring-shimmer:hover::before {
+    opacity: 1;
+  }
+
+  .anim-float {
+    animation: float 7s ease-in-out infinite;
+  }
+  .anim-aurora {
+    animation: aurora 18s ease-in-out infinite;
   }
 }
 
-/* -------------------------------------------------------------------------- */
-/* Markdown ("prose") — used on project detail pages for the README.          */
-/* Deliberately hand-rolled (no typography plugin) to stay monochrome + light.*/
-/* -------------------------------------------------------------------------- */
+@property --angle {
+  syntax: "<angle>";
+  initial-value: 0deg;
+  inherits: false;
+}
+
+/* ========================================================================== */
+/* Keyframes                                                                   */
+/* ========================================================================== */
+@keyframes spin-slow {
+  to {
+    --angle: 360deg;
+  }
+}
+@keyframes float {
+  0%,
+  100% {
+    transform: translateY(0);
+  }
+  50% {
+    transform: translateY(-10px);
+  }
+}
+@keyframes aurora {
+  0%,
+  100% {
+    transform: translate3d(0, 0, 0) scale(1);
+    opacity: 0.8;
+  }
+  50% {
+    transform: translate3d(3%, -4%, 0) scale(1.1);
+    opacity: 1;
+  }
+}
+@keyframes shimmer {
+  100% {
+    transform: translateX(100%);
+  }
+}
+
+/* ========================================================================== */
+/* Skip link                                                                   */
+/* ========================================================================== */
+.skip-link {
+  position: fixed;
+  top: 0.75rem;
+  left: 0.75rem;
+  z-index: 100;
+  transform: translateY(-150%);
+  transition: transform 150ms ease;
+  background: var(--fg);
+  color: var(--bg);
+  padding: 0.5rem 0.9rem;
+  border-radius: var(--radius-sm);
+  font-size: 0.875rem;
+  font-weight: 600;
+}
+.skip-link:focus-visible {
+  transform: translateY(0);
+}
+
+/* ========================================================================== */
+/* Command palette (cmdk) — glass                                             */
+/* ========================================================================== */
+[cmdk-overlay] {
+  position: fixed;
+  inset: 0;
+  z-index: 70;
+  background: color-mix(in srgb, var(--bg) 40%, transparent);
+  backdrop-filter: blur(6px);
+  animation: cmdk-fade 150ms ease;
+}
+[cmdk-dialog] {
+  position: fixed;
+  z-index: 71;
+  top: 16vh;
+  left: 50%;
+  transform: translateX(-50%);
+  width: min(92vw, 600px);
+}
+.cmdk-root {
+  background: color-mix(in srgb, var(--bg-2) 85%, transparent);
+  backdrop-filter: blur(24px) saturate(160%);
+  color: var(--fg);
+  border: 1px solid var(--border-strong);
+  border-radius: var(--radius-lg);
+  box-shadow: 0 30px 80px -20px rgba(0, 0, 0, 0.7), var(--shadow-glow);
+  overflow: hidden;
+}
+[cmdk-input] {
+  width: 100%;
+  background: transparent;
+  border: 0;
+  border-bottom: 1px solid var(--border);
+  padding: 1.1rem 1.2rem;
+  font-size: 0.98rem;
+  font-family: var(--font-sans);
+  color: var(--fg);
+  outline: none;
+}
+[cmdk-input]::placeholder {
+  color: var(--dim);
+}
+[cmdk-list] {
+  max-height: 56vh;
+  overflow-y: auto;
+  padding: 0.5rem;
+}
+[cmdk-group-heading] {
+  padding: 0.6rem 0.65rem 0.35rem;
+  font-size: 0.68rem;
+  font-weight: 600;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--dim);
+}
+[cmdk-item] {
+  display: flex;
+  align-items: center;
+  gap: 0.65rem;
+  padding: 0.65rem;
+  border-radius: var(--radius-sm);
+  font-size: 0.92rem;
+  cursor: pointer;
+  user-select: none;
+  transition: background 0.15s ease;
+}
+[cmdk-item][data-selected="true"] {
+  background: var(--glass-strong);
+}
+[cmdk-empty] {
+  padding: 1.25rem;
+  text-align: center;
+  font-size: 0.92rem;
+  color: var(--dim);
+}
+@keyframes cmdk-fade {
+  from {
+    opacity: 0;
+  }
+}
+
+/* ========================================================================== */
+/* Prose (README on project detail pages) — dark glass friendly               */
+/* ========================================================================== */
 .prose {
-  color: var(--color-foreground);
+  color: var(--fg);
   line-height: 1.75;
   font-size: 1rem;
   overflow-wrap: break-word;
@@ -176,17 +422,17 @@
   font-weight: 650;
   letter-spacing: -0.015em;
   line-height: 1.25;
-  scroll-margin-top: 6rem;
+  scroll-margin-top: 7rem;
 }
 .prose h1 {
-  font-size: 1.875rem;
+  font-size: 1.9rem;
   margin: 2rem 0 1rem;
 }
 .prose h2 {
   font-size: 1.4rem;
   margin: 2rem 0 0.75rem;
   padding-bottom: 0.4rem;
-  border-bottom: 1px solid var(--color-border);
+  border-bottom: 1px solid var(--border);
 }
 .prose h3 {
   font-size: 1.15rem;
@@ -200,22 +446,20 @@
   margin: 0.9rem 0;
 }
 .prose a {
-  color: var(--color-foreground);
+  color: var(--accent);
   text-decoration: underline;
   text-underline-offset: 3px;
-  text-decoration-color: var(--color-muted-foreground);
+  text-decoration-color: color-mix(in srgb, var(--accent) 50%, transparent);
 }
 .prose a:hover {
-  text-decoration-color: var(--color-foreground);
-}
-.prose ul,
-.prose ol {
-  padding-left: 1.4rem;
+  text-decoration-color: var(--accent);
 }
 .prose ul {
+  padding-left: 1.4rem;
   list-style: disc;
 }
 .prose ol {
+  padding-left: 1.4rem;
   list-style: decimal;
 }
 .prose li {
@@ -224,14 +468,14 @@
 .prose code {
   font-family: var(--font-mono);
   font-size: 0.85em;
-  background: var(--color-muted);
+  background: var(--glass-strong);
   padding: 0.15em 0.4em;
-  border-radius: 0.35rem;
-  border: 1px solid var(--color-border);
+  border-radius: 0.4rem;
+  border: 1px solid var(--border);
 }
 .prose pre {
-  background: var(--color-muted);
-  border: 1px solid var(--color-border);
+  background: color-mix(in srgb, var(--bg-2) 70%, transparent);
+  border: 1px solid var(--border);
   border-radius: var(--radius-md);
   padding: 1rem 1.1rem;
   overflow-x: auto;
@@ -242,23 +486,22 @@
   background: transparent;
   border: 0;
   padding: 0;
-  font-size: inherit;
 }
 .prose blockquote {
-  border-left: 3px solid var(--color-border);
+  border-left: 3px solid var(--accent);
   padding-left: 1rem;
-  color: var(--color-muted-foreground);
+  color: var(--muted);
   font-style: italic;
 }
 .prose img {
   border-radius: var(--radius-md);
-  border: 1px solid var(--color-border);
+  border: 1px solid var(--border);
   max-width: 100%;
   height: auto;
 }
 .prose hr {
   border: 0;
-  border-top: 1px solid var(--color-border);
+  border-top: 1px solid var(--border);
   margin: 2rem 0;
 }
 .prose table {
@@ -270,34 +513,33 @@
 }
 .prose th,
 .prose td {
-  border: 1px solid var(--color-border);
+  border: 1px solid var(--border);
   padding: 0.5rem 0.75rem;
   text-align: left;
 }
 .prose th {
-  background: var(--color-muted);
+  background: var(--glass-strong);
   font-weight: 600;
 }
 
-/* Monochrome syntax highlighting (rehype-highlight / highlight.js classes).
-   Instead of colour, we vary weight + opacity so code stays on-brand. */
+/* Monochrome-ish syntax highlighting with accent keywords. */
 .hljs {
-  color: var(--color-foreground);
+  color: var(--fg);
   background: transparent;
 }
 .hljs-comment,
 .hljs-quote {
-  color: var(--color-muted-foreground);
+  color: var(--dim);
   font-style: italic;
 }
 .hljs-keyword,
 .hljs-selector-tag,
 .hljs-built_in,
-.hljs-name,
 .hljs-section,
 .hljs-doctag,
 .hljs-type {
-  font-weight: 700;
+  color: var(--accent);
+  font-weight: 600;
 }
 .hljs-string,
 .hljs-title,
@@ -307,118 +549,11 @@
 .hljs-attribute,
 .hljs-symbol,
 .hljs-bullet {
-  color: var(--color-muted-foreground);
+  color: var(--accent-2);
 }
 .hljs-emphasis {
   font-style: italic;
 }
 .hljs-strong {
   font-weight: 700;
-}
-
-/* -------------------------------------------------------------------------- */
-/* Skip-to-content link (visible only when focused)                           */
-/* -------------------------------------------------------------------------- */
-.skip-link {
-  position: fixed;
-  top: 0.75rem;
-  left: 0.75rem;
-  z-index: 100;
-  transform: translateY(-150%);
-  transition: transform 150ms ease;
-  background: var(--color-foreground);
-  color: var(--color-background);
-  padding: 0.5rem 0.9rem;
-  border-radius: var(--radius-sm);
-  font-size: 0.875rem;
-  font-weight: 600;
-}
-.skip-link:focus-visible {
-  transform: translateY(0);
-  outline-offset: 4px;
-}
-
-/* -------------------------------------------------------------------------- */
-/* Command palette (cmdk)                                                     */
-/* -------------------------------------------------------------------------- */
-[cmdk-overlay] {
-  position: fixed;
-  inset: 0;
-  z-index: 70;
-  background: color-mix(in srgb, var(--color-background) 55%, transparent);
-  backdrop-filter: blur(4px);
-  animation: cmdk-fade 150ms ease;
-}
-[cmdk-dialog] {
-  position: fixed;
-  z-index: 71;
-  top: 18vh;
-  left: 50%;
-  transform: translateX(-50%);
-  width: min(92vw, 560px);
-}
-.cmdk-root {
-  background: var(--color-card);
-  color: var(--color-card-foreground);
-  border: 1px solid var(--color-border);
-  border-radius: var(--radius-lg);
-  box-shadow:
-    0 10px 40px -10px rgb(0 0 0 / 0.3),
-    0 2px 8px -4px rgb(0 0 0 / 0.2);
-  overflow: hidden;
-}
-[cmdk-input] {
-  width: 100%;
-  background: transparent;
-  border: 0;
-  border-bottom: 1px solid var(--color-border);
-  padding: 1rem 1.1rem;
-  font-size: 0.95rem;
-  font-family: var(--font-sans);
-  color: var(--color-foreground);
-  outline: none;
-}
-[cmdk-input]::placeholder {
-  color: var(--color-muted-foreground);
-}
-[cmdk-list] {
-  max-height: 55vh;
-  overflow-y: auto;
-  padding: 0.5rem;
-  scroll-padding: 0.5rem;
-}
-[cmdk-group-heading] {
-  padding: 0.5rem 0.65rem 0.3rem;
-  font-size: 0.7rem;
-  font-weight: 600;
-  letter-spacing: 0.05em;
-  text-transform: uppercase;
-  color: var(--color-muted-foreground);
-}
-[cmdk-item] {
-  display: flex;
-  align-items: center;
-  gap: 0.6rem;
-  padding: 0.6rem 0.65rem;
-  border-radius: var(--radius-sm);
-  font-size: 0.9rem;
-  cursor: pointer;
-  user-select: none;
-}
-[cmdk-item][data-selected="true"] {
-  background: var(--color-accent);
-}
-[cmdk-empty] {
-  padding: 1.25rem 0.65rem;
-  text-align: center;
-  font-size: 0.9rem;
-  color: var(--color-muted-foreground);
-}
-@keyframes cmdk-fade {
-  from {
-    opacity: 0;
-  }
-  to {
-    opacity: 1;
-  }
 }

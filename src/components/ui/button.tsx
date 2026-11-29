@@ -4,26 +4,26 @@ import { cva, type VariantProps } from "class-variance-authority";
 
 import { cn } from "@/lib/utils";
 
-/**
- * Accessible button primitive (shadcn/ui style). `asChild` lets it render as a
- * child element (e.g. an <a> or next/link) while keeping button styling.
- * Sizes keep tap targets >= 44px where used as primary actions.
- */
 const buttonVariants = cva(
-  "inline-flex items-center justify-center gap-2 whitespace-nowrap rounded-md text-sm font-medium transition-colors disabled:pointer-events-none disabled:opacity-50 [&_svg]:size-4 [&_svg]:shrink-0",
+  "relative inline-flex items-center justify-center gap-2 whitespace-nowrap rounded-full text-sm font-medium transition-all duration-300 ease-out active:scale-[0.97] disabled:pointer-events-none disabled:opacity-50 [&_svg]:size-4 [&_svg]:shrink-0",
   {
     variants: {
       variant: {
-        default: "bg-foreground text-background hover:opacity-90",
-        outline: "border border-border bg-transparent hover:bg-accent",
-        secondary: "bg-muted text-foreground hover:bg-accent",
-        ghost: "hover:bg-accent hover:text-accent-foreground",
-        link: "text-foreground underline-offset-4 hover:underline",
+        default:
+          "bg-[var(--fg)] text-[var(--bg)] hover:-translate-y-0.5 hover:shadow-[var(--shadow-glow)]",
+        accent:
+          "text-white bg-[linear-gradient(100deg,var(--accent),var(--accent-2))] hover:-translate-y-0.5 hover:shadow-[var(--shadow-glow)]",
+        glass:
+          "glass text-[var(--fg)] hover:-translate-y-0.5 hover:shadow-[var(--shadow-glow)] hover:border-[color-mix(in_srgb,var(--accent)_45%,var(--border))]",
+        outline:
+          "border border-[var(--border-strong)] text-[var(--fg)] hover:-translate-y-0.5 hover:bg-[var(--glass)]",
+        ghost: "text-[var(--fg)] hover:bg-[var(--glass)]",
+        link: "text-[var(--fg)] underline-offset-4 hover:underline",
       },
       size: {
-        sm: "h-9 rounded-md px-3",
+        sm: "h-9 px-4",
         md: "h-11 px-5",
-        lg: "h-12 rounded-md px-7 text-base",
+        lg: "h-12 px-7 text-base",
         icon: "h-11 w-11",
       },
     },
@@ -41,11 +41,7 @@ const Button = React.forwardRef<HTMLButtonElement, ButtonProps>(
   ({ className, variant, size, asChild = false, ...props }, ref) => {
     const Comp = asChild ? Slot : "button";
     return (
-      <Comp
-        ref={ref}
-        className={cn(buttonVariants({ variant, size, className }))}
-        {...props}
-      />
+      <Comp ref={ref} className={cn(buttonVariants({ variant, size, className }))} {...props} />
     );
   },
 );

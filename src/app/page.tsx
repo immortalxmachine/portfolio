@@ -15,7 +15,7 @@ export default async function HomePage() {
 
   return (
     <>
-      <Hero />
+      <Hero projectCount={projects.length} />
       <About />
       <WorkExplorer projects={projects} />
       <Research />

@@ -58,54 +58,56 @@ export default async function ProjectPage({
   const heroImage = firstReadmeImage(project.readme);
 
   return (
-    <article className="container-page py-12 md:py-16">
+    <article className="container-page pb-20 pt-28 md:pt-32">
       {/* Back link */}
       <Link
         href="/#projects"
-        className="inline-flex items-center gap-1.5 text-sm text-muted-foreground transition-colors hover:text-foreground"
+        className="inline-flex items-center gap-1.5 text-sm text-[var(--muted)] transition-colors hover:text-[var(--fg)]"
       >
         <ArrowLeft className="size-4" aria-hidden />
         All projects
       </Link>
 
       {/* Header */}
-      <header className="mt-6 border-b border-border pb-8">
+      <header className="mt-6 border-b border-[var(--border)] pb-8">
         <div className="flex flex-wrap items-center gap-3">
-          <Badge variant="muted">{project.category}</Badge>
+          <Badge variant="accent">{project.category}</Badge>
           {project.languages.length > 0 && (
-            <span className="font-mono text-xs text-muted-foreground">
+            <span className="font-mono text-xs text-[var(--dim)]">
               {project.languages.slice(0, 4).join(" · ")}
             </span>
           )}
           {project.updatedAt && (
-            <span className="font-mono text-xs text-muted-foreground">
+            <span className="font-mono text-xs text-[var(--dim)]">
               Updated {formatRelative(project.updatedAt)}
             </span>
           )}
           {project.stars > 0 && (
-            <span className="inline-flex items-center gap-1 font-mono text-xs text-muted-foreground">
+            <span className="inline-flex items-center gap-1 font-mono text-xs text-[var(--dim)]">
               <Star className="size-3" aria-hidden />
               {project.stars}
             </span>
           )}
         </div>
 
-        <h1 className="mt-3 text-3xl font-bold tracking-tight sm:text-4xl">{project.title}</h1>
+        <h1 className="text-gradient mt-4 text-3xl font-bold tracking-tight sm:text-5xl">
+          {project.title}
+        </h1>
         {project.tagline && (
-          <p className="mt-2 max-w-2xl text-pretty text-lg text-muted-foreground">
+          <p className="mt-3 max-w-2xl text-pretty text-lg text-[var(--muted)]">
             {project.tagline}
           </p>
         )}
 
         <div className="mt-6 flex flex-wrap items-center gap-3">
-          <Button asChild>
+          <Button asChild variant="accent">
             <a href={project.repoUrl} target="_blank" rel="noopener noreferrer">
               <GithubIcon className="size-4" aria-hidden />
               View on GitHub
             </a>
           </Button>
           {project.demoUrl && (
-            <Button asChild variant="outline">
+            <Button asChild variant="glass">
               <a href={project.demoUrl} target="_blank" rel="noopener noreferrer">
                 <ExternalLink className="size-4" aria-hidden />
                 Live demo
@@ -129,9 +131,9 @@ export default async function ProjectPage({
       {project.metrics.length > 0 && (
         <section className="mt-8 grid grid-cols-2 gap-3 sm:grid-cols-3 lg:grid-cols-4">
           {project.metrics.map((m) => (
-            <div key={m.label} className="rounded-xl border border-border bg-card p-4">
-              <div className="text-2xl font-bold tracking-tight">{m.value}</div>
-              <div className="mt-1 text-sm text-muted-foreground">{m.label}</div>
+            <div key={m.label} className="glass glow-hover rounded-2xl p-4">
+              <div className="text-accent-gradient text-2xl font-bold tracking-tight">{m.value}</div>
+              <div className="mt-1 text-sm text-[var(--muted)]">{m.label}</div>
             </div>
           ))}
         </section>
@@ -139,12 +141,12 @@ export default async function ProjectPage({
 
       {/* Hero screenshot pulled from the README */}
       {heroImage && (
-        <figure className="mt-8 flex justify-center overflow-hidden rounded-xl border border-border bg-muted/30 p-3">
+        <figure className="glass mt-8 flex justify-center overflow-hidden rounded-3xl p-3">
           {/* eslint-disable-next-line @next/next/no-img-element */}
           <img
             src={heroImage}
             alt={`${project.title} — preview`}
-            className="max-h-[460px] w-auto max-w-full rounded-lg object-contain"
+            className="max-h-[460px] w-auto max-w-full rounded-2xl object-contain"
             loading="lazy"
           />
         </figure>
@@ -152,16 +154,13 @@ export default async function ProjectPage({
 
       {/* Highlights */}
       {project.highlights.length > 0 && (
-        <section className="mt-10">
+        <section className="mt-12">
           <h2 className="text-xl font-semibold tracking-tight">Highlights</h2>
           <ul className="mt-4 grid gap-3 sm:grid-cols-2">
             {project.highlights.map((h) => (
-              <li
-                key={h}
-                className="flex gap-3 rounded-xl border border-border bg-card p-4"
-              >
-                <Check className="mt-0.5 size-5 shrink-0 text-primary" aria-hidden />
-                <span className="text-sm leading-relaxed text-muted-foreground">{h}</span>
+              <li key={h} className="glass glow-hover flex gap-3 rounded-2xl p-4">
+                <Check className="mt-0.5 size-5 shrink-0 text-[var(--accent)]" aria-hidden />
+                <span className="text-sm leading-relaxed text-[var(--muted)]">{h}</span>
               </li>
             ))}
           </ul>
@@ -170,11 +169,11 @@ export default async function ProjectPage({
 
       {/* Tech stack */}
       {(project.languages.length > 0 || project.techTopics.length > 0) && (
-        <section className="mt-10">
+        <section className="mt-12">
           <h2 className="text-xl font-semibold tracking-tight">Tech stack</h2>
           {project.languages.length > 0 && (
             <div className="mt-4">
-              <div className="font-mono text-xs uppercase tracking-wide text-muted-foreground">
+              <div className="font-mono text-xs uppercase tracking-wide text-[var(--dim)]">
                 Languages
               </div>
               <div className="mt-2 flex flex-wrap gap-1.5">
@@ -186,7 +185,7 @@ export default async function ProjectPage({
           )}
           {project.techTopics.length > 0 && (
             <div className="mt-4">
-              <div className="font-mono text-xs uppercase tracking-wide text-muted-foreground">
+              <div className="font-mono text-xs uppercase tracking-wide text-[var(--dim)]">
                 Tools &amp; frameworks
               </div>
               <div className="mt-2 flex flex-wrap gap-1.5">
@@ -202,19 +201,19 @@ export default async function ProjectPage({
       )}
 
       {/* Full write-up (README) */}
-      <section className="mt-10 border-t border-border pt-8">
+      <section className="mt-12 border-t border-[var(--border)] pt-8">
         <h2 className="text-xl font-semibold tracking-tight">Project details</h2>
         <div className="mt-4">
           {project.readme ? (
             <Markdown>{project.readme}</Markdown>
           ) : (
-            <p className="text-muted-foreground">
+            <p className="text-[var(--muted)]">
               No README available.{" "}
               <a
                 href={project.repoUrl}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="underline underline-offset-4 hover:text-foreground"
+                className="text-[var(--accent)] underline underline-offset-4"
               >
                 View the repository on GitHub
               </a>
@@ -226,14 +225,14 @@ export default async function ProjectPage({
 
       {/* Prev / next */}
       {(prev || next) && (
-        <nav className="mt-12 grid gap-4 border-t border-border pt-8 sm:grid-cols-2">
+        <nav className="mt-12 grid gap-4 border-t border-[var(--border)] pt-8 sm:grid-cols-2">
           {prev ? (
             <Link
               href={`/projects/${prev.slug}`}
-              className="group rounded-xl border border-border p-4 transition-colors hover:bg-accent"
+              className="glass glow-hover group rounded-2xl p-4"
             >
-              <span className="flex items-center gap-1.5 font-mono text-xs text-muted-foreground">
-                <ArrowLeft className="size-3" aria-hidden />
+              <span className="flex items-center gap-1.5 font-mono text-xs text-[var(--dim)]">
+                <ArrowLeft className="size-3 transition-transform group-hover:-translate-x-0.5" aria-hidden />
                 Previous
               </span>
               <span className="mt-1 block font-semibold">{prev.title}</span>
@@ -244,11 +243,11 @@ export default async function ProjectPage({
           {next && (
             <Link
               href={`/projects/${next.slug}`}
-              className="group rounded-xl border border-border p-4 text-right transition-colors hover:bg-accent sm:col-start-2"
+              className="glass glow-hover group rounded-2xl p-4 text-right sm:col-start-2"
             >
-              <span className="flex items-center justify-end gap-1.5 font-mono text-xs text-muted-foreground">
+              <span className="flex items-center justify-end gap-1.5 font-mono text-xs text-[var(--dim)]">
                 Next
-                <ArrowRight className="size-3" aria-hidden />
+                <ArrowRight className="size-3 transition-transform group-hover:translate-x-0.5" aria-hidden />
               </span>
               <span className="mt-1 block font-semibold">{next.title}</span>
             </Link>
