@@ -22,6 +22,7 @@ export function SiteNav() {
   const { open: openPalette } = useCommandPalette();
   const [active, setActive] = React.useState("home");
   const [menuOpen, setMenuOpen] = React.useState(false);
+  const [avatarOk, setAvatarOk] = React.useState(true);
 
   React.useEffect(() => {
     const ids = sections.map((s) => s.id);
@@ -45,7 +46,7 @@ export function SiteNav() {
         initial={{ y: -24, opacity: 0 }}
         animate={{ y: 0, opacity: 1 }}
         transition={{ duration: 0.6, ease: [0.22, 1, 0.36, 1] }}
-        className="glass-strong flex h-14 w-full max-w-4xl items-center gap-1 rounded-full pl-2 pr-2"
+        className="glass-strong flex h-14 w-full max-w-4xl items-center gap-1 rounded-full pl-2 pr-3"
         aria-label="Primary"
       >
         {/* Brand */}
@@ -53,8 +54,18 @@ export function SiteNav() {
           href="/"
           className="flex shrink-0 items-center gap-2 rounded-full py-1 pl-1 pr-2 transition-colors hover:bg-[var(--glass)]"
         >
-          <span className="flex h-9 w-9 items-center justify-center rounded-full bg-[linear-gradient(135deg,var(--accent),var(--accent-2))] font-mono text-sm font-bold text-[var(--accent-fg)] shadow-[var(--shadow-glow)]">
-            {profile.initials}
+          <span className="relative flex h-9 w-9 shrink-0 items-center justify-center overflow-hidden rounded-full bg-[linear-gradient(135deg,var(--accent),var(--accent-2))] font-mono text-sm font-bold text-[var(--accent-fg)] shadow-[var(--shadow-glow)] ring-1 ring-[var(--border-strong)]">
+            {avatarOk ? (
+              // eslint-disable-next-line @next/next/no-img-element
+              <img
+                src="/photo.jpg"
+                alt={profile.name}
+                className="h-full w-full object-cover object-top"
+                onError={() => setAvatarOk(false)}
+              />
+            ) : (
+              profile.initials
+            )}
           </span>
           <span className="hidden text-sm font-semibold tracking-tight lg:block">
             {profile.name}
