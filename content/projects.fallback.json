@@ -749,5 +749,120 @@
         "defaultBranch": "main",
         "ownerAvatar": "https://avatars.githubusercontent.com/u/164671502?v=4",
         "readme": null
+    },
+    {
+        "slug":  "netcore5g",
+        "name":  "netcore5g",
+        "title":  "NetCore5G",
+        "tagline":  "Simplified 5G core simulator: Spring Boot NFs, multithreaded UDP user plane with GTP-U, Kubernetes, anomaly detection",
+        "category":  "Software",
+        "description":  "Simplified 5G core network-function simulator: Spring Boot NFs (NRF/AMF/SMF), multithreaded UDP UPF with GTP-U-style tunnelling, Docker, Kubernetes, anomaly detection",
+        "highlights":  [
+            "Built NRF, AMF and SMF as Spring Boot microservices with REST service discovery, heartbeat expiry and a UE registration state machine.",
+            "Wrote a multithreaded UDP UPF with GTP-U tunnelling and a TCP control channel; forwarded 150,000/150,000 round trips at 5,000/s, p99 7.0 ms.",
+            "Load-tested to saturation: zero loss up to 10,000 round trips/s; 115 automated tests incl. a black-box end-to-end test.",
+            "IsolationForest flagged injected UPF faults at F1 0.84 vs 0.71 z-score; deployed via Docker Compose and Kubernetes (kind) in CI."
+        ],
+        "metrics":  [
+            {
+                "label":  "Round trips at 5k/s",
+                "value":  "150K, 0% loss"
+            },
+            {
+                "label":  "p99 latency",
+                "value":  "7.0 ms"
+            },
+            {
+                "label":  "Tests",
+                "value":  "115"
+            },
+            {
+                "label":  "Anomaly F1",
+                "value":  "0.84"
+            }
+        ],
+        "techTopics":  [
+            "5g",
+            "anomaly-detection",
+            "docker",
+            "java",
+            "kubernetes",
+            "microservices",
+            "multithreading",
+            "networking",
+            "sockets",
+            "spring-boot"
+        ],
+        "languages":  [
+            "Java",
+            "Python",
+            "Dockerfile"
+        ],
+        "stars":  0,
+        "updatedAt":  "2026-11-30T14:45:56Z",
+        "featured":  true,
+        "order":  1,
+        "repoUrl":  "https://github.com/immortalxmachine/netcore5g",
+        "homepage":  null,
+        "demoUrl":  null,
+        "defaultBranch":  "main",
+        "ownerAvatar":  "https://avatars.githubusercontent.com/u/164671502?v=4",
+        "readme":  null
+    },
+    {
+        "slug":  "sleeve-ai",
+        "name":  "sleeve-ai",
+        "title":  "SLEEVE AI",
+        "tagline":  "Garment sleeve-type classifier (cap / dolman / kimono), built in collaboration with a NIFT student",
+        "category":  "AI/ML",
+        "description":  "Garment sleeve-type classifier (cap/dolman/kimono): FastAPI + React, DINOv2 ONNX model vs Roboflow. Built in collaboration with a NIFT student.",
+        "highlights":  [
+            "Built in collaboration with a student from NIFT (National Institute of Fashion Technology).",
+            "Classifies garment photos as cap, dolman or kimono sleeves via a FastAPI backend and React UI, with a browsable prediction history.",
+            "Local DINOv2-base + logistic-regression ONNX model scored 13/13 on held-out images vs 11/13 for the hosted Roboflow model.",
+            "Trained on the project dataset plus 466 licence-filtered Fashionpedia crops; 16 backend tests pass."
+        ],
+        "metrics":  [
+            {
+                "label":  "Held-out accuracy",
+                "value":  "13/13"
+            },
+            {
+                "label":  "Hosted baseline",
+                "value":  "11/13"
+            },
+            {
+                "label":  "Backend tests",
+                "value":  "16"
+            }
+        ],
+        "techTopics":  [
+            "computer-vision",
+            "dinov2",
+            "fashion",
+            "fastapi",
+            "image-classification",
+            "onnx",
+            "python",
+            "react",
+            "typescript"
+        ],
+        "languages":  [
+            "TypeScript",
+            "Python",
+            "CSS",
+            "Batchfile",
+            "HTML"
+        ],
+        "stars":  0,
+        "updatedAt":  "2026-11-30T14:45:37Z",
+        "featured":  true,
+        "order":  2,
+        "repoUrl":  "https://github.com/immortalxmachine/sleeve-ai",
+        "homepage":  null,
+        "demoUrl":  null,
+        "defaultBranch":  "main",
+        "ownerAvatar":  "https://avatars.githubusercontent.com/u/164671502?v=4",
+        "readme":  null
     }
 ]
