@@ -174,7 +174,7 @@ export function Hero({ projectCount }: { projectCount: number }) {
               </a>
             </Button>
             <Button asChild size="lg" variant="glass">
-              <a href={profile.resumePath} download>
+              <a href={profile.resumePath} download aria-label="Download Résumé">
                 <Sparkles className="size-4" aria-hidden />
                 Résumé
               </a>
