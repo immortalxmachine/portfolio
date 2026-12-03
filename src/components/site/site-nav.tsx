@@ -46,7 +46,7 @@ export function SiteNav() {
         initial={{ y: -24, opacity: 0 }}
         animate={{ y: 0, opacity: 1 }}
         transition={{ duration: 0.6, ease: [0.22, 1, 0.36, 1] }}
-        className="glass-strong flex h-14 w-full max-w-4xl items-center gap-1 rounded-full pl-2 pr-3"
+        className="glass-strong flex h-14 w-full max-w-5xl items-center gap-1 rounded-full pl-2 pr-3"
         aria-label="Primary"
       >
         {/* Brand */}
@@ -73,7 +73,7 @@ export function SiteNav() {
         </Link>
 
         {/* Desktop links with sliding active pill */}
-        <ul className="mx-auto hidden items-center md:flex">
+        <ul className="mx-auto hidden items-center lg:flex">
           {navSections.map((s) => {
             const isActive = active === s.id;
             return (
@@ -82,7 +82,7 @@ export function SiteNav() {
                   href={hrefFor(s.id)}
                   aria-current={isActive ? "true" : undefined}
                   className={cn(
-                    "relative z-10 block rounded-full px-3.5 py-2 text-sm transition-colors",
+                    "relative z-10 block rounded-full px-3 py-2 text-sm transition-colors",
                     isActive ? "text-[var(--fg)]" : "text-[var(--muted)] hover:text-[var(--fg)]",
                   )}
                 >
@@ -101,12 +101,12 @@ export function SiteNav() {
         </ul>
 
         {/* Right cluster */}
-        <div className="ml-auto flex items-center gap-1 md:ml-0">
+        <div className="ml-auto flex items-center gap-1 lg:ml-0">
           <button
             type="button"
             onClick={openPalette}
             aria-label="Open command menu (K)"
-            className="hidden items-center gap-1.5 rounded-full border border-[var(--border)] px-2.5 py-1.5 text-xs text-[var(--muted)] transition-colors hover:text-[var(--fg)] sm:flex"
+            className="hidden items-center gap-1.5 rounded-full border border-[var(--border)] px-2.5 py-1.5 text-xs text-[var(--muted)] transition-colors hover:text-[var(--fg)] lg:flex"
           >
             <CommandIcon className="size-3.5" aria-hidden />
             <span className="font-mono">K</span>
@@ -116,7 +116,7 @@ export function SiteNav() {
             target="_blank"
             rel="noopener noreferrer"
             aria-label="GitHub profile"
-            className="hidden h-10 w-10 items-center justify-center rounded-full text-[var(--muted)] transition-colors hover:bg-[var(--glass)] hover:text-[var(--fg)] md:flex"
+            className="hidden h-10 w-10 items-center justify-center rounded-full text-[var(--muted)] transition-colors hover:bg-[var(--glass)] hover:text-[var(--fg)] lg:flex"
           >
             <GithubIcon className="size-4" aria-hidden />
           </a>
@@ -125,18 +125,18 @@ export function SiteNav() {
             target="_blank"
             rel="noopener noreferrer"
             aria-label="LinkedIn profile"
-            className="hidden h-10 w-10 items-center justify-center rounded-full text-[var(--muted)] transition-colors hover:bg-[var(--glass)] hover:text-[var(--fg)] md:flex"
+            className="hidden h-10 w-10 items-center justify-center rounded-full text-[var(--muted)] transition-colors hover:bg-[var(--glass)] hover:text-[var(--fg)] lg:flex"
           >
             <LinkedinIcon className="size-4" aria-hidden />
           </a>
           <ThemeToggle />
-          <Button asChild size="sm" variant="accent" className="hidden md:inline-flex">
+          <Button asChild size="sm" variant="accent" className="hidden lg:inline-flex">
             <a href="/resume">Résumé</a>
           </Button>
           <Button
             variant="ghost"
             size="icon"
-            className="md:hidden"
+            className="lg:hidden"
             aria-label={menuOpen ? "Close menu" : "Open menu"}
             aria-expanded={menuOpen}
             onClick={() => setMenuOpen((v) => !v)}
@@ -154,7 +154,7 @@ export function SiteNav() {
             animate={{ opacity: 1, y: 0, scale: 1 }}
             exit={{ opacity: 0, y: -10, scale: 0.97 }}
             transition={{ duration: 0.2 }}
-            className="glass-strong absolute top-20 mx-3 w-[calc(100%-1.5rem)] max-w-sm rounded-3xl p-3 md:hidden"
+            className="glass-strong absolute top-20 mx-3 w-[calc(100%-1.5rem)] max-w-sm rounded-3xl p-3 lg:hidden"
           >
             <ul className="flex flex-col">
               {navSections.map((s) => (

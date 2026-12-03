@@ -16,7 +16,7 @@ export function Timeline() {
     <section id="experience" className="relative scroll-mt-24 py-24 md:py-32">
       <div className="container-page">
         <SectionHeading
-          eyebrow="05 — Experience"
+          eyebrow="06 — Experience"
           title="Experience & leadership"
           description="Internships, leadership roles and hackathon results."
         />

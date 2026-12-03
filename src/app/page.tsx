@@ -3,6 +3,7 @@ import { Hero } from "@/components/sections/hero";
 import { About } from "@/components/sections/about";
 import { WorkExplorer } from "@/components/projects/work-explorer";
 import { Research } from "@/components/sections/research";
+import { OpenSource } from "@/components/sections/open-source";
 import { Timeline } from "@/components/sections/timeline";
 import { Contact } from "@/components/sections/contact";
 
@@ -19,6 +20,7 @@ export default async function HomePage() {
       <About />
       <WorkExplorer projects={projects} />
       <Research />
+      <OpenSource />
       <Timeline />
       <Contact />
     </>

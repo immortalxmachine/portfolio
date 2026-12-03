@@ -100,7 +100,7 @@ export function Contact() {
     <section id="contact" className="relative scroll-mt-24 py-24 md:py-32">
       <div className="container-page">
         <SectionHeading
-          eyebrow="06 — Contact"
+          eyebrow="07 — Contact"
           title="Get in touch"
           description="Open to internships and new-grad roles in AI, data and software. Let’s talk."
         />

@@ -57,6 +57,25 @@ export interface QuickFact {
   value: string;
 }
 
+export interface OpenSourceItem {
+  project: string;
+  tagline: string;
+  role: string;
+  prTitle: string;
+  prNumber: number;
+  status: string;
+  mergedBy?: string;
+  date: string;
+  summary: string;
+  details: string[];
+  metrics: { label: string; value: string }[];
+  stack: string[];
+  repoUrl: string;
+  prUrl: string;
+  forkUrl?: string;
+  issueUrl?: string;
+}
+
 export const profile = {
   name: "Adhithyaa V P",
   /** Used for the generated favicon / app icon. */
@@ -84,13 +103,12 @@ export const profile = {
   about: {
     headline:
       "I build end-to-end software, data and AI systems — from Java and Python APIs to data pipelines, ML models and Generative-AI apps.",
-    body: `Final-year B.Tech Computer Science (AI & ML) student at SRM Institute of Science and Technology, Kattankulathur (CGPA 7.56/10, Class of 2027). I build end-to-end software, data and AI systems, from Java and Python APIs to data pipelines, machine-learning models and Generative-AI apps. I research multi-modal deep learning and lead the SAP Tech Club at SRM, started in collaboration with SAP.`,
+    body: `Final-year B.Tech Computer Science (AI & ML) student at SRM Institute of Science and Technology, Kattankulathur (Class of 2027). I build end-to-end software, data and AI systems, from Java and Python APIs to data pipelines, machine-learning models and Generative-AI apps. I research multi-modal deep learning and lead the SAP Tech Club at SRM, started in collaboration with SAP.`,
   },
 
   quickFacts: [
     { label: "Degree", value: "B.Tech CSE (AI & ML)" },
     { label: "University", value: "SRM IST, Kattankulathur" },
-    { label: "CGPA", value: "7.56 / 10" },
     { label: "Location", value: "Chennai, India" },
     { label: "Graduating", value: "Class of 2027" },
     { label: "Focus", value: "AI · Data · Software" },
@@ -250,6 +268,39 @@ export const profile = {
   },
   ] satisfies ResearchItem[],
 
+  openSource: [
+    {
+      project: "Clipy",
+      tagline: "The AI-native, open-source screen recorder (Rust + Tauri desktop app).",
+      role: "Open-source contributor",
+      prTitle: "fix(desktop): date local recordings by when they were made",
+      prNumber: 346,
+      status: "Merged",
+      mergedBy: "merged by the maintainer, Shubham Agrawal",
+      date: "Nov 2026",
+      summary:
+        "Fixed a date-tracking bug in Clipy's desktop app: local recordings were being dated by their last-processed time instead of when they were actually captured, so simply retrying a recording silently changed its date.",
+      details: [
+        "Root cause: the viewer's “Recording from {date}” label and the library row date both read from updated_at_ms, which every processing stage rewrites — so re-processing a recording a day later moved its date forward.",
+        "Fix: both now derive from createdAtMs in the recording's metadata.json (written once when the capture stops), falling back to updated_at_ms for older recordings or ones still finalising.",
+        "Centralised the rule into a single viewer::recorded_at_ms(...) used by both the viewer and the library listing, and refactored viewer::read into a read_folder(id, dir) that is unit-testable against a temp folder.",
+        "Sorting and the 14-day expiry deliberately still use updated_at_ms — only the displayed date changed, exactly as the issue asked.",
+        "Added four Rust tests (folder reading, fallback when metadata is missing, retried-recording dating) and verified the Windows build (cargo check) and the desktop TypeScript (tsc --noEmit).",
+      ],
+      metrics: [
+        { label: "lines", value: "+129 / -6" },
+        { label: "files", value: "4" },
+        { label: "new tests", value: "4" },
+        { label: "issue", value: "Closes #213" },
+      ],
+      stack: ["Rust", "Tauri", "TypeScript", "React"],
+      repoUrl: "https://github.com/clipy-recorder/clipy",
+      prUrl: "https://github.com/clipy-recorder/clipy/pull/346",
+      forkUrl: "https://github.com/immortalxmachine/clipy",
+      issueUrl: "https://github.com/clipy-recorder/clipy/issues/213",
+    },
+  ] satisfies OpenSourceItem[],
+
   achievements: [
     { label: "Top 5, HackStreet hackathon", date: "Mar 2025" },
     { label: "Top 10, Product 101 Hackathon", date: "Mar 2025" },
@@ -322,6 +373,7 @@ export const sections = [
   { id: "skills", label: "Skills" },
   { id: "projects", label: "Projects" },
   { id: "research", label: "Research" },
+  { id: "open-source", label: "Open Source" },
   { id: "experience", label: "Experience" },
   { id: "contact", label: "Contact" },
 ] as const;

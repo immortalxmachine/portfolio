@@ -100,7 +100,7 @@ export function Hero({ projectCount }: { projectCount: number }) {
   const [photoOk, setPhotoOk] = React.useState(true);
 
   const internships = profile.timeline.filter((t) => t.kind === "internship").length;
-  const cgpa = profile.quickFacts.find((f) => f.label === "CGPA")?.value ?? "7.56 / 10";
+  const research = profile.research.length;
 
   // Parallax on the photo card.
   const { scrollY } = useScroll();
@@ -248,8 +248,8 @@ export function Hero({ projectCount }: { projectCount: number }) {
           />
           <StatPill
             className="bottom-8 -left-2 sm:-left-6"
-            value={cgpa.split(" ")[0]}
-            label="CGPA"
+            value={`${research}`}
+            label="Research"
             delay={1.3}
           />
         </motion.div>
